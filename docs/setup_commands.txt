@@ -24,3 +24,16 @@ An indexer cluster is obviously a distributed deployment, so the MC should be co
 
 Monitoring Console → Settings → General Setup → Distributed mode. A dedicated MC can be a standalone search head attached to an indexer cluster without being an SHC member. 
 https://help.splunk.com/en/splunk-enterprise/administer/monitor/10.4/configure-the-monitoring-console/which-instance-should-host-the-console
+
+# aws cli home path
+$HOME/.local/bin/aws sts get-caller-identity --profile terraform-lab
+
+# homebrew cli home path
+/opt/homebrew/bin/brew install hashicorp/tap/terraform 
+
+# terraform home path
+/opt/homebrew/Cellar/terraform/1.17.3/bin/terraform --version
+
+# Working directory
+/Users/tpacheco/Documents/GitHub/terraform-elk-cribl-lab
+
