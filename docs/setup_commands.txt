@@ -37,3 +37,25 @@ $HOME/.local/bin/aws sts get-caller-identity --profile terraform-lab
 # Working directory
 /Users/tpacheco/Documents/GitHub/terraform-elk-cribl-lab
 
+## Stop instances
+aws ec2 stop-instances \
+  --instance-ids \
+    "$(terraform output -raw linux_endpoint_instance_id)" \
+    "$(terraform output -raw windows_endpoint_instance_id)" \
+    "$(terraform output -raw cribl_stream_instance_id)" \
+    "$(terraform output -raw elastic_instance_id)" \
+    "$(terraform output -raw nat_instance_id)"
+
+## Start instances
+aws ec2 start-instances \
+  --instance-ids \
+    "$(terraform output -raw nat_instance_id)" \
+    "$(terraform output -raw linux_endpoint_instance_id)" \
+    "$(terraform output -raw windows_endpoint_instance_id)" \
+    "$(terraform output -raw cribl_stream_instance_id)" \
+    "$(terraform output -raw elastic_instance_id)"
+
+## Connect to Linux instance
+aws ssm start-session \
+  --target "$(terraform output -raw linux_endpoint_instance_id)"
+
